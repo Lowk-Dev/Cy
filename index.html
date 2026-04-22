@@ -2,194 +2,720 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chat Gupta XD</title>
   <style>
-    body {
+    * {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0f17;
+      background: linear-gradient(135deg, #0b0f17 0%, #1a1f2e 100%);
       color: #e5e7eb;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      min-height: 100vh;
+      padding: 10px;
     }
 
+    /* ===== CHAT CONTAINER ===== */
     .chat-container {
-      width: 420px;
+      width: 100%;
+      max-width: 420px;
       height: 650px;
       background: #111827;
       border-radius: 16px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+      animation: slideIn 0.3s ease-out;
     }
 
+    @keyframes slideIn {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* ===== HEADER ===== */
     .chat-header {
-      padding: 14px;
-      background: #1f2937;
+      padding: 16px;
+      background: linear-gradient(90deg, #1f2937 0%, #2d3748 100%);
       text-align: center;
       font-weight: bold;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #374151;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
+    .header-title {
+      flex: 1;
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 0;
+      transition: color 0.2s;
+    }
+
+    .clear-btn:hover {
+      color: #ef4444;
+    }
+
+    /* ===== CHAT BOX ===== */
     .chat-box {
       flex: 1;
-      padding: 15px;
+      padding: 16px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
+      scroll-behavior: smooth;
     }
 
+    .chat-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-box::-webkit-scrollbar-track {
+      background: #1f2937;
+      border-radius: 3px;
+    }
+
+    .chat-box::-webkit-scrollbar-thumb {
+      background: #4b5563;
+      border-radius: 3px;
+    }
+
+    .chat-box::-webkit-scrollbar-thumb:hover {
+      background: #6b7280;
+    }
+
+    /* ===== MESSAGE STYLES ===== */
     .message {
+      display: flex;
+      animation: messageAppear 0.3s ease-out;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    @keyframes messageAppear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message-content {
       padding: 10px 14px;
       border-radius: 12px;
       max-width: 80%;
-      line-height: 1.4;
+      line-height: 1.5;
+      word-break: break-word;
     }
 
-    .user {
-      background: #2563eb;
-      align-self: flex-end;
+    .user-message {
+      justify-content: flex-end;
     }
 
-    .bot {
+    .user-message .message-content {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: white;
+    }
+
+    .bot-message {
+      justify-content: flex-start;
+    }
+
+    .bot-message .message-content {
       background: #374151;
-      align-self: flex-start;
+      color: #e5e7eb;
     }
 
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 10px 14px;
+      background: #374151;
+      border-radius: 12px;
+      width: fit-content;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9ca3af;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+      0%, 60%, 100% {
+        opacity: 0.5;
+        transform: translateY(0);
+      }
+      30% {
+        opacity: 1;
+        transform: translateY(-10px);
+      }
+    }
+
+    .message-content a {
+      color: #60a5fa;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .message-content a:hover {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    /* ===== INPUT AREA ===== */
     .input-area {
       display: flex;
-      padding: 10px;
+      gap: 8px;
+      padding: 12px;
       border-top: 1px solid #1f2937;
       background: #111827;
     }
 
-    input {
+    .input-area input {
       flex: 1;
-      padding: 10px;
+      padding: 10px 12px;
       border-radius: 8px;
-      border: none;
+      border: 1px solid #374151;
       outline: none;
       background: #1f2937;
       color: white;
+      font-size: 14px;
+      transition: border-color 0.2s;
     }
 
-    button {
-      margin-left: 8px;
-      padding: 10px 14px;
+    .input-area input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+    }
+
+    .input-area input::placeholder {
+      color: #6b7280;
+    }
+
+    .send-btn {
+      padding: 10px 16px;
       border-radius: 8px;
       border: none;
-      background: #2563eb;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: white;
       cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
     }
 
-    button:hover {
-      background: #1d4ed8;
+    .send-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
     }
 
-    a { color: #60a5fa; }
+    .send-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .chat-container {
+        height: 100vh;
+        border-radius: 0;
+      }
+
+      .message-content {
+        max-width: 90%;
+      }
+    }
   </style>
 </head>
 <body>
 
 <div class="chat-container">
-  <div class="chat-header">Chat Gupta </div>
+  <div class="chat-header">
+    <span class="header-title">💬 Chat Gupta XD</span>
+    <button class="clear-btn" title="Clear chat" onclick="ChatApp.clearChat()">🗑️</button>
+  </div>
   <div class="chat-box" id="chatBox"></div>
   <div class="input-area">
-    <input type="text" id="userInput" placeholder="Ask something...">
-    <button onclick="sendMessage()">Send</button>
+    <input 
+      type="text" 
+      id="userInput" 
+      placeholder="Ask something... or type /help"
+      autocomplete="off"
+    >
+    <button class="send-btn" onclick="ChatApp.sendMessage()">Send</button>
   </div>
 </div>
 
 <script>
-  const chatBox = document.getElementById("chatBox");
+  // ==========================================
+  // CHAT APPLICATION - MODULAR STRUCTURE
+  // ==========================================
 
-  function saveChat() {
-    localStorage.setItem("chatData", chatBox.innerHTML);
-  }
+  /**
+   * RESPONSE SYSTEM
+   * Structured intents with multiple keywords and random responses
+   */
+  const ResponseSystem = {
+    intents: {
+      greetings: {
+        keywords: ["hello", "hi", "hey", "greetings", "what's up", "whats up"],
+        responses: [
+          "Hey there! 👋 How can I help?",
+          "Hello! Nice to see you! 😊",
+          "Hi! What's on your mind?",
+          "Hey! What can I do for you? 🤖"
+        ]
+      },
 
-  function loadChat() {
-    const data = localStorage.getItem("chatData");
-    if (data) chatBox.innerHTML = data;
-  }
+      how_are_you: {
+        keywords: ["how are you", "how are ya", "how you doing", "how's it going"],
+        responses: [
+          "I'm doing great! 😄 Thanks for asking! How about you?",
+          "Fantastic! Ready to chat anytime 🚀",
+          "Living my best code life! 💻 What about you?",
+          "Awesome! Excited to help you! 🎉"
+        ]
+      },
 
-  function addMessage(text, sender, isHTML = false) {
-    const msg = document.createElement("div");
-    msg.classList.add("message", sender);
-    if (isHTML) msg.innerHTML = text;
-    else msg.innerText = text;
-    chatBox.appendChild(msg);
-    chatBox.scrollTop = chatBox.scrollHeight;
-    saveChat();
-  }
+      user_good: {
+        keywords: ["i'm good", "i am good", "i'm great", "i am great", "i'm fine", "i am fine", "doing well", "doing great"],
+        responses: [
+          "That's wonderful! 🌟 Glad to hear it!",
+          "Awesome! Let's have a great chat then! 💪",
+          "Fantastic! What would you like to talk about?",
+          "That's great to hear! How can I help? 😊"
+        ]
+      },
 
-  function getTime() {
-    return new Date().toLocaleTimeString();
-  }
+      user_sad: {
+        keywords: ["i'm sad", "i am sad", "i'm down", "i'm upset", "feeling down", "not good"],
+        responses: [
+          "I'm sorry to hear that 😔 Hope I can brighten your day!",
+          "Hang in there! Things will get better 💙",
+          "Chin up! Let's chat and take your mind off it 🌈",
+          "I'm here for you! Let's talk about something fun 🎯"
+        ]
+      },
 
-  function getDate() {
-    return new Date().toLocaleDateString(undefined, {
-      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-    });
-  }
+      who_are_you: {
+        keywords: ["who are you", "tell me about yourself", "what are you"],
+        responses: [
+          "I'm Chat Gupta XD! 😎 A rule-based chatbot built with vanilla JavaScript!",
+          "I'm Chat Gupta - your friendly AI companion! 🤖 Made with pure JS magic ✨",
+          "Just a chatbot trying to be helpful! 🎯 Built with JavaScript and lots of personality! 😄"
+        ]
+      },
 
-  function getBotResponse(input) {
-    const text = input.toLowerCase();
+      your_name: {
+        keywords: ["what's your name", "whats your name", "your name", "who's calling"],
+        responses: [
+          "I'm Chat Gupta XD! 😎 Nice to meet you!",
+          "Chat Gupta at your service! 🎩",
+          "You can call me Chat Gupta! 👋"
+        ]
+      },
 
-    if (text.includes("hello") || text.includes("hi")) {
-      return "Hey! 👋";
+      jokes: {
+        keywords: ["tell me a joke", "make me laugh", "joke", "funny"],
+        responses: [
+          "Why do programmers prefer dark mode? 🌙 Because light attracts bugs! 🐛",
+          "How many programmers does it take to change a light bulb? 💡 None, that's a hardware problem!",
+          "Why did the developer go broke? 💸 Because he used up all his cache!",
+          "What's a programmer's favorite place to hang out? 🍷 Foo Bar!",
+          "Why do Java developers wear glasses? 👓 Because they can't C#! 😄"
+        ]
+      },
+
+      thanks: {
+        keywords: ["thank you", "thanks", "appreciate it", "thanks a lot"],
+        responses: [
+          "You're welcome! 😊 Happy to help!",
+          "Anytime! That's what I'm here for! 🚀",
+          "My pleasure! Feel free to ask anything else! 💬",
+          "Glad I could help! 🌟"
+        ]
+      },
+
+      bye: {
+        keywords: ["bye", "goodbye", "see you", "farewell", "take care"],
+        responses: [
+          "Goodbye! See you next time! 👋",
+          "Take care! Come back soon! 😊",
+          "Farewell! Have an amazing day! 🌟",
+          "See you later! Thanks for chatting! 💫"
+        ]
+      },
+
+      help: {
+        keywords: ["help", "what can you do", "features"],
+        responses: [
+          "I can chat with you about various topics! 🎯\n\n💬 Features:\n• Greetings & small talk\n• Jokes & fun facts\n• Time & date info\n• Web search links\n\n⚡ Commands:\n/time - Show current time\n/date - Show today's date\n/clear - Clear chat\n/help - Show this message"
+        ]
+      }
+    },
+
+    /**
+     * Find matching intent and return random response
+     */
+    getResponse(userInput) {
+      const input = userInput.toLowerCase().trim();
+
+      for (const [intentName, intent] of Object.entries(this.intents)) {
+        for (const keyword of intent.keywords) {
+          if (input.includes(keyword)) {
+            return this.getRandomResponse(intent.responses);
+          }
+        }
+      }
+
+      return null;
+    },
+
+    /**
+     * Get random response from array
+     */
+    getRandomResponse(responses) {
+      return responses[Math.floor(Math.random() * responses.length)];
     }
+  };
 
-    if (text.includes("how are you")) {
-      return "I'm doing great 😄 How are you doing?";
+  /**
+   * COMMAND SYSTEM
+   * Handle special commands like /time, /date, /clear
+   */
+  const CommandSystem = {
+    commands: {
+      time: {
+        description: "Show current time",
+        execute: () => Utilities.getTime()
+      },
+      date: {
+        description: "Show today's date",
+        execute: () => Utilities.getDate()
+      },
+      help: {
+        description: "Show available commands",
+        execute: () => "⚡ Commands:\n/time - Show current time\n/date - Show today's date\n/clear - Clear chat\n/help - Show this message"
+      },
+      clear: {
+        description: "Clear chat history",
+        execute: () => {
+          ChatApp.clearChat();
+          return "Chat cleared! 🗑️";
+        }
+      }
+    },
+
+    /**
+     * Check if input is a command and execute it
+     */
+    execute(input) {
+      const trimmed = input.trim().toLowerCase();
+
+      for (const [cmdName, cmd] of Object.entries(this.commands)) {
+        if (trimmed === `/${cmdName}`) {
+          return cmd.execute();
+        }
+      }
+
+      return null;
+    },
+
+    isCommand(input) {
+      return input.trim().startsWith("/");
     }
+  };
 
-    if (text.includes("i am") || text.includes("i'm")) {
-      return "Hmm... I'm not sure how to respond to that yet 😅";
+  /**
+   * UTILITY FUNCTIONS
+   * Time, date, and helper functions
+   */
+  const Utilities = {
+    getTime() {
+      const now = new Date();
+      return `⏰ ${now.toLocaleTimeString([], { 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit' 
+      })}`;
+    },
+
+    getDate() {
+      const now = new Date();
+      return `📅 ${now.toLocaleDateString(undefined, { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      })}`;
+    },
+
+    /**
+     * Escape HTML to prevent XSS
+     */
+    escapeHTML(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
     }
+  };
 
-    if (text.includes("what's your name") || text.includes("whats your name")) {
-      return "I'm Chat Gupta XD 😎";
+  /**
+   * STORAGE SYSTEM
+   * Handle localStorage for chat history
+   */
+  const StorageSystem = {
+    key: "chatData",
+
+    save(chatBox) {
+      try {
+        localStorage.setItem(this.key, chatBox.innerHTML);
+      } catch (e) {
+        console.warn("Could not save to localStorage:", e);
+      }
+    },
+
+    load(chatBox) {
+      try {
+        const data = localStorage.getItem(this.key);
+        if (data) {
+          chatBox.innerHTML = data;
+          this.scrollToBottom(chatBox);
+        }
+      } catch (e) {
+        console.warn("Could not load from localStorage:", e);
+      }
+    },
+
+    clear(chatBox) {
+      try {
+        localStorage.removeItem(this.key);
+        chatBox.innerHTML = "";
+        this.showWelcome(chatBox);
+      } catch (e) {
+        console.warn("Could not clear localStorage:", e);
+      }
+    },
+
+    scrollToBottom(chatBox) {
+      setTimeout(() => {
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 0);
     }
+  };
 
-    if (text.includes("who are you")) {
-      return "I'm a rule-based chatbot made with JavaScript!";
+  /**
+   * UI SYSTEM
+   * Handle message rendering and animations
+   */
+  const UISystem = {
+    chatBox: document.getElementById("chatBox"),
+
+    /**
+     * Add user message
+     */
+    addUserMessage(text) {
+      const messageEl = document.createElement("div");
+      messageEl.className = "message user-message";
+      messageEl.innerHTML = `<div class="message-content">${Utilities.escapeHTML(text)}</div>`;
+      this.chatBox.appendChild(messageEl);
+      this.scrollToBottom();
+      StorageSystem.save(this.chatBox);
+    },
+
+    /**
+     * Add bot message with optional HTML support
+     */
+    addBotMessage(text, isHTML = false) {
+      const messageEl = document.createElement("div");
+      messageEl.className = "message bot-message";
+      const contentEl = document.createElement("div");
+      contentEl.className = "message-content";
+
+      if (isHTML) {
+        contentEl.innerHTML = text;
+      } else {
+        // Replace newlines with <br> for better formatting
+        contentEl.innerHTML = Utilities.escapeHTML(text).replace(/\n/g, "<br>");
+      }
+
+      messageEl.appendChild(contentEl);
+      this.chatBox.appendChild(messageEl);
+      this.scrollToBottom();
+      StorageSystem.save(this.chatBox);
+    },
+
+    /**
+     * Show typing indicator
+     */
+    showTypingIndicator() {
+      const messageEl = document.createElement("div");
+      messageEl.className = "message bot-message";
+      messageEl.id = "typingIndicator";
+      messageEl.innerHTML = `
+        <div class="typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      `;
+      this.chatBox.appendChild(messageEl);
+      this.scrollToBottom();
+    },
+
+    /**
+     * Remove typing indicator
+     */
+    removeTypingIndicator() {
+      const indicator = document.getElementById("typingIndicator");
+      if (indicator) {
+        indicator.remove();
+      }
+    },
+
+    /**
+     * Scroll to bottom smoothly
+     */
+    scrollToBottom() {
+      setTimeout(() => {
+        this.chatBox.scrollTop = this.chatBox.scrollHeight;
+      }, 0);
+    },
+
+    /**
+     * Show welcome message on first load
+     */
+    showWelcome(chatBox = this.chatBox) {
+      const welcomeEl = document.createElement("div");
+      welcomeEl.className = "message bot-message";
+      welcomeEl.innerHTML = `
+        <div class="message-content">
+          👋 Welcome to Chat Gupta XD!<br><br>
+          I'm your friendly AI chatbot. You can chat with me, ask me jokes, check the time, and more!<br><br>
+          Type <strong>/help</strong> to see what I can do! 🚀
+        </div>
+      `;
+      chatBox.appendChild(welcomeEl);
+      this.scrollToBottom();
     }
+  };
 
-    if (text.includes("time")) {
-      return "Current time: " + getTime();
+  /**
+   * MAIN CHAT APPLICATION
+   * Orchestrates all systems
+   */
+  const ChatApp = {
+    init() {
+      // Load previous chat or show welcome
+      StorageSystem.load(UISystem.chatBox);
+      if (UISystem.chatBox.children.length === 0) {
+        UISystem.showWelcome();
+      }
+
+      // Attach event listeners
+      document.getElementById("userInput").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") this.sendMessage();
+      });
+    },
+
+    sendMessage() {
+      const inputField = document.getElementById("userInput");
+      const userText = inputField.value.trim();
+
+      if (!userText) return;
+
+      // Display user message
+      UISystem.addUserMessage(userText);
+      inputField.value = "";
+      inputField.focus();
+
+      // Show typing indicator
+      UISystem.showTypingIndicator();
+
+      // Simulate bot thinking (400-800ms)
+      setTimeout(() => {
+        UISystem.removeTypingIndicator();
+        this.getBotResponse(userText);
+      }, 400 + Math.random() * 400);
+    },
+
+    getBotResponse(userInput) {
+      // Check if it's a command first
+      if (CommandSystem.isCommand(userInput)) {
+        const cmdResult = CommandSystem.execute(userInput);
+        if (cmdResult !== null) {
+          UISystem.addBotMessage(cmdResult);
+          return;
+        }
+      }
+
+      // Check intent-based responses
+      let response = ResponseSystem.getResponse(userInput);
+
+      // Fallback: web search
+      if (!response) {
+        const query = encodeURIComponent(userInput);
+        response = `🔍 Hmm, I don't have a specific response for that. Here are some search results:<br><a href="https://www.google.com/search?q=${query}" target="_blank">Search on Google: ${Utilities.escapeHTML(userInput)}</a>`;
+        UISystem.addBotMessage(response, true);
+        return;
+      }
+
+      // Check if response contains HTML (like links or formatted text)
+      const isHTML = response.includes("<") && response.includes(">");
+      UISystem.addBotMessage(response, isHTML);
+    },
+
+    clearChat() {
+      if (confirm("Are you sure you want to clear the chat? 🗑️")) {
+        StorageSystem.clear(UISystem.chatBox);
+        UISystem.showWelcome();
+      }
     }
+  };
 
-    if (text.includes("date") || text.includes("day")) {
-      return "Today is: " + getDate();
-    }
-
-    const query = encodeURIComponent(input);
-    return `Here are the web search results 🔎<br><a href="https://www.google.com/search?q=${query}" target="_blank">${input}</a>`;
-  }
-
-  function sendMessage() {
-    const inputField = document.getElementById("userInput");
-    const userText = inputField.value.trim();
-    if (!userText) return;
-
-    addMessage(userText, "user");
-    inputField.value = "";
-
-    setTimeout(() => {
-      const res = getBotResponse(userText);
-      addMessage(res, "bot", res.includes("<a"));
-    }, 400);
-  }
-
-  document.getElementById("userInput").addEventListener("keypress", e => {
-    if (e.key === "Enter") sendMessage();
+  // ==========================================
+  // INITIALIZE APP ON LOAD
+  // ==========================================
+  document.addEventListener("DOMContentLoaded", () => {
+    ChatApp.init();
   });
-
-  loadChat();
 </script>
 
 </body>
