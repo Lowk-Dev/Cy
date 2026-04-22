@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fun Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 380px;
+      height: 600px;
+      background: #1e293b;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 15px;
+      background: #334155;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 15px;
+      max-width: 75%;
+      word-wrap: break-word;
+    }
+
+    .user {
+      background: #3b82f6;
+      align-self: flex-end;
+    }
+
+    .bot {
+      background: #475569;
+      align-self: flex-start;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #334155;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      background: #1e293b;
+      color: white;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    a {
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">🤖 Fun Chatbot</div>
+  <div class="chat-box" id="chatBox"></div>
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  function addMessage(text, sender, isHTML = false) {
+    const chatBox = document.getElementById("chatBox");
+    const msg = document.createElement("div");
+    msg.classList.add("message", sender);
+    if (isHTML) {
+      msg.innerHTML = text;
+    } else {
+      msg.innerText = text;
+    }
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function getTime() {
+    const now = new Date();
+    return now.toLocaleTimeString();
+  }
+
+  function getDate() {
+    const now = new Date();
+    return now.toLocaleDateString(undefined, {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  }
+
+  function getBotResponse(input) {
+    const text = input.toLowerCase();
+
+    // greetings
+    if (text.includes("hello") || text.includes("hi")) {
+      return "Hey there! 👋";
+    }
+
+    if (text.includes("how are you")) {
+      return "I'm doing great 😄 What about you?";
+    }
+
+    if (text.includes("what's your name") || text.includes("whats your name")) {
+      return "I'm your simple chatbot 🤖";
+    }
+
+    if (text.includes("who are you")) {
+      return "I'm a basic rule-based chatbot made with JavaScript!";
+    }
+
+    // time & date
+    if (text.includes("time")) {
+      return "Current time is: " + getTime();
+    }
+
+    if (text.includes("date") || text.includes("day")) {
+      return "Today is: " + getDate();
+    }
+
+    // fallback: web search
+    const query = encodeURIComponent(input);
+    return `I’m not sure 🤔<br>Try this search:<br><a href="https://www.google.com/search?q=${query}" target="_blank">Search "${input}"</a>`;
+  }
+
+  function sendMessage() {
+    const inputField = document.getElementById("userInput");
+    const userText = inputField.value.trim();
+
+    if (userText === "") return;
+
+    addMessage(userText, "user");
+    inputField.value = "";
+
+    setTimeout(() => {
+      const response = getBotResponse(userText);
+      const isHTML = response.includes("<a");
+      addMessage(response, "bot", isHTML);
+    }, 400);
+  }
+
+  document.getElementById("userInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendMessage();
+  });
+</script>
+
+</body>
+</html>
