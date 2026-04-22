@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Fun Chatbot</title>
+  <title>Chat Gupta XD</title>
   <style>
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0f17;
+      color: #e5e7eb;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -16,19 +16,19 @@
     }
 
     .chat-container {
-      width: 380px;
-      height: 600px;
-      background: #1e293b;
-      border-radius: 20px;
-      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      width: 420px;
+      height: 650px;
+      background: #111827;
+      border-radius: 16px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
     }
 
     .chat-header {
-      padding: 15px;
-      background: #334155;
+      padding: 14px;
+      background: #1f2937;
       text-align: center;
       font-weight: bold;
     }
@@ -39,150 +39,157 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
+      gap: 8px;
     }
 
     .message {
-      margin: 10px 0;
-      padding: 10px 15px;
-      border-radius: 15px;
-      max-width: 75%;
-      word-wrap: break-word;
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 80%;
+      line-height: 1.4;
     }
 
     .user {
-      background: #3b82f6;
+      background: #2563eb;
       align-self: flex-end;
     }
 
     .bot {
-      background: #475569;
+      background: #374151;
       align-self: flex-start;
     }
 
     .input-area {
       display: flex;
-      border-top: 1px solid #334155;
+      padding: 10px;
+      border-top: 1px solid #1f2937;
+      background: #111827;
     }
 
     input {
       flex: 1;
       padding: 10px;
+      border-radius: 8px;
       border: none;
       outline: none;
-      background: #1e293b;
+      background: #1f2937;
       color: white;
     }
 
     button {
-      padding: 10px 15px;
+      margin-left: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
       border: none;
-      background: #3b82f6;
+      background: #2563eb;
       color: white;
       cursor: pointer;
     }
 
     button:hover {
-      background: #2563eb;
+      background: #1d4ed8;
     }
 
-    a {
-      color: #60a5fa;
-    }
+    a { color: #60a5fa; }
   </style>
 </head>
 <body>
 
 <div class="chat-container">
-  <div class="chat-header">🤖 Fun Chatbot</div>
+  <div class="chat-header">Chat Gupta </div>
   <div class="chat-box" id="chatBox"></div>
   <div class="input-area">
-    <input type="text" id="userInput" placeholder="Type a message...">
+    <input type="text" id="userInput" placeholder="Ask something...">
     <button onclick="sendMessage()">Send</button>
   </div>
 </div>
 
 <script>
+  const chatBox = document.getElementById("chatBox");
+
+  function saveChat() {
+    localStorage.setItem("chatData", chatBox.innerHTML);
+  }
+
+  function loadChat() {
+    const data = localStorage.getItem("chatData");
+    if (data) chatBox.innerHTML = data;
+  }
+
   function addMessage(text, sender, isHTML = false) {
-    const chatBox = document.getElementById("chatBox");
     const msg = document.createElement("div");
     msg.classList.add("message", sender);
-    if (isHTML) {
-      msg.innerHTML = text;
-    } else {
-      msg.innerText = text;
-    }
+    if (isHTML) msg.innerHTML = text;
+    else msg.innerText = text;
     chatBox.appendChild(msg);
     chatBox.scrollTop = chatBox.scrollHeight;
+    saveChat();
   }
 
   function getTime() {
-    const now = new Date();
-    return now.toLocaleTimeString();
+    return new Date().toLocaleTimeString();
   }
 
   function getDate() {
-    const now = new Date();
-    return now.toLocaleDateString(undefined, {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+    return new Date().toLocaleDateString(undefined, {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     });
   }
 
   function getBotResponse(input) {
     const text = input.toLowerCase();
 
-    // greetings
     if (text.includes("hello") || text.includes("hi")) {
-      return "Hey there! 👋";
+      return "Hey! 👋";
     }
 
     if (text.includes("how are you")) {
-      return "I'm doing great 😄 What about you?";
+      return "I'm doing great 😄 How are you doing?";
+    }
+
+    if (text.includes("i am") || text.includes("i'm")) {
+      return "Hmm... I'm not sure how to respond to that yet 😅";
     }
 
     if (text.includes("what's your name") || text.includes("whats your name")) {
-      return "I'm your simple chatbot 🤖";
+      return "I'm Chat Gupta XD 😎";
     }
 
     if (text.includes("who are you")) {
-      return "I'm a basic rule-based chatbot made with JavaScript!";
+      return "I'm a rule-based chatbot made with JavaScript!";
     }
 
-    // time & date
     if (text.includes("time")) {
-      return "Current time is: " + getTime();
+      return "Current time: " + getTime();
     }
 
     if (text.includes("date") || text.includes("day")) {
       return "Today is: " + getDate();
     }
 
-    // fallback: web search
     const query = encodeURIComponent(input);
-    return `I’m not sure 🤔<br>Try this search:<br><a href="https://www.google.com/search?q=${query}" target="_blank">Search "${input}"</a>`;
+    return `Here are the web search results 🔎<br><a href="https://www.google.com/search?q=${query}" target="_blank">${input}</a>`;
   }
 
   function sendMessage() {
     const inputField = document.getElementById("userInput");
     const userText = inputField.value.trim();
-
-    if (userText === "") return;
+    if (!userText) return;
 
     addMessage(userText, "user");
     inputField.value = "";
 
     setTimeout(() => {
-      const response = getBotResponse(userText);
-      const isHTML = response.includes("<a");
-      addMessage(response, "bot", isHTML);
+      const res = getBotResponse(userText);
+      addMessage(res, "bot", res.includes("<a"));
     }, 400);
   }
 
-  document.getElementById("userInput").addEventListener("keypress", function(e) {
+  document.getElementById("userInput").addEventListener("keypress", e => {
     if (e.key === "Enter") sendMessage();
   });
+
+  loadChat();
 </script>
 
 </body>
